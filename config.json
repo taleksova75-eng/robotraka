@@ -1,0 +1,48 @@
+{
+  "robotName": "Universal Robots UR5 (6-DOF)",
+  "joints": [
+    {
+      "name": "Основа (Base)",
+      "stl": "models/base.stl",
+      "dh": { "a": 0, "d": 0.09, "alpha": -1.57079632679, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#94a3b8"
+    },
+    {
+      "name": "Рамо (Shoulder)",
+      "stl": "models/shoulder.stl",
+      "dh": { "a": 0.425, "d": 0, "alpha": 0, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#cbd5e1"
+    },
+    {
+      "name": "Лактот (Elbow)",
+      "stl": "models/upperarm.stl",
+      "dh": { "a": 0.392, "d": 0, "alpha": 0, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#94a3b8"
+    },
+    {
+      "name": "Зглоб 1 (Wrist 1)",
+      "stl": "models/forearm.stl",
+      "dh": { "a": 0, "d": 0.11, "alpha": -1.57079632679, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#cbd5e1"
+    },
+    {
+      "name": "Зглоб 2 (Wrist 2)",
+      "stl": "models/wrist1.stl",
+      "dh": { "a": 0, "d": 0.095, "alpha": 1.57079632679, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#94a3b8"
+    },
+    {
+      "name": "Зглоб 3 (Wrist 3)",
+      "stl": "models/wrist2.stl",
+      "dh": { "a": 0, "d": 0.085, "alpha": 0, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#e2e8f0"
+    }
+  ],
+  "endEffectorStl": "models/wrist3.stl"
+}
