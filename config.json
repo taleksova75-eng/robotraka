@@ -1,0 +1,55 @@
+{
+  "robotName": "6-DOF Robotic Arm with Centralization Ring",
+  "joints": [
+    {
+      "name": "Основа (Base)",
+      "stl": "models/base_link.stl",
+      "dh": { "a": 0, "d": 0.09, "alpha": -1.57079632679, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#94a3b8"
+    },
+    {
+      "name": "Рамо (Shoulder)",
+      "stl": "models/base_link_upper.stl",
+      "dh": { "a": 0.425, "d": 0, "alpha": 0, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#cbd5e1"
+    },
+    {
+      "name": "Лактот (Elbow)",
+      "stl": "models/arm_link_1.stl",
+      "dh": { "a": 0.392, "d": 0, "alpha": 0, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#94a3b8"
+    },
+    {
+      "name": "Зглоб 1 (Wrist 1)",
+      "stl": "models/arm_link_2.stl",
+      "dh": { "a": 0, "d": 0.11, "alpha": -1.57079632679, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#cbd5e1"
+    },
+    {
+      "name": "Зглоб 2 (Wrist 2)",
+      "stl": "models/arm_link_3.stl",
+      "dh": { "a": 0, "d": 0.095, "alpha": 1.57079632679, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#94a3b8"
+    },
+    {
+      "name": "Зглоб 3 (Wrist 3)",
+      "stl": "models/gripper_base.stl",
+      "dh": { "a": 0, "d": 0.085, "alpha": 0, "thetaOffset": 0 },
+      "limits": { "min": -180, "max": 180 },
+      "color": "#e2e8f0"
+    }
+  ],
+  "endEffectorStl": "models/gripper_sleeve.stl",
+  "gripperParts": [
+    "models/gripper_gear_left.stl",
+    "models/gripper_gear_right.stl",
+    "models/gripper_link.stl",
+    "models/gripper_part_left.stl",
+    "models/gripper_part_right.stl"
+  ]
+}

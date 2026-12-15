@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3Д Веб Симулатор на Роботска Рака - UR5 (Three.js)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="canvas-container">
+      <div id="hud-overlay">
+        <h2>UR5 3D Симулатор (FK / IK)</h2>
+        <p>Лев клик: Ротација | Десен клик: Панорамирање | Тркалце: Зум</p>
+        <div id="status-banner" class="status-ok">Статус: Подготвен</div>
+      </div>
+    </div>
+
+    <aside id="control-panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="fk-tab">Директна (FK)</button>
+        <button class="tab-btn" data-tab="ik-tab">Инверзна (IK)</button>
+      </div>
+
+      <!-- ДИРЕКТНА КИНЕМАТИКА -->
+      <section id="fk-tab" class="tab-content active">
+        <h3>Агли на зглобови (Директна кинематика)</h3>
+        <div id="joint-sliders"></div>
+        <div class="btn-row">
+          <button id="btn-reset-fk" class="btn secondary">Ресетирај</button>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="chk-axes" checked /> Координатни оски
+          </label>
+        </div>
+      </section>
+
+      <!-- ИНВЕРЗНА КИНЕМАТИКА -->
+      <section id="ik-tab" class="tab-content">
+        <h3>Инверзна кинематика - Позиција</h3>
+        <div class="slider-group">
+          <label>X: <span id="val-ik-x">0.30</span> m</label>
+          <input type="range" id="ik-x" min="-1.5" max="1.5" step="0.01" value="0.30" />
+        </div>
+        <div class="slider-group">
+          <label>Y: <span id="val-ik-y">0.20</span> m</label>
+          <input type="range" id="ik-y" min="-1.5" max="1.5" step="0.01" value="0.20" />
+        </div>
+        <div class="slider-group">
+          <label>Z: <span id="val-ik-z">0.40</span> m</label>
+          <input type="range" id="ik-z" min="0.0" max="2.0" step="0.01" value="0.40" />
+        </div>
+
+        <h3>Инверзна кинематика - Ориентација</h3>
+        <div class="slider-group">
+          <label>Roll: <span id="val-ik-roll">0</span>°</label>
+          <input type="range" id="ik-roll" min="-180" max="180" step="1" value="0" />
+        </div>
+        <div class="slider-group">
+          <label>Pitch: <span id="val-ik-pitch">0</span>°</label>
+          <input type="range" id="ik-pitch" min="-180" max="180" step="1" value="0" />
+        </div>
+        <div class="slider-group">
+          <label>Yaw: <span id="val-ik-yaw">0</span>°</label>
+          <input type="range" id="ik-yaw" min="-180" max="180" step="1" value="0" />
+        </div>
+
+        <h3>Контроли за инверзна кинематика</h3>
+        <div class="checkbox-list">
+          <label><input type="checkbox" id="chk-fixed-ori" /> Фиксирана ориентација</label>
+          <label><input type="checkbox" id="chk-pos-only" checked /> Само позиција</label>
+          <label><input type="checkbox" id="chk-reachable" /> Прикажи достижливи точки</label>
+          <label><input type="checkbox" id="chk-workspace" /> Прикажи workspace</label>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-solve-ik" class="btn primary">Пресметај</button>
+          <button id="btn-reset-ik" class="btn secondary">Ресетирај</button>
+        </div>
+      </section>
+
+      <!-- КРАЕН ЕФЕКТОР ВО РЕАЛНО ВРЕМЕ -->
+      <section id="telemetry-panel">
+        <h3>Краен ефектор (Во реално време)</h3>
+        <div class="telemetry-grid">
+          <div>X: <span id="ee-x">0.000</span> m</div>
+          <div>Roll: <span id="ee-roll">0.0</span>°</div>
+          <div>Y: <span id="ee-y">0.000</span> m</div>
+          <div>Pitch: <span id="ee-pitch">0.0</span>°</div>
+          <div>Z: <span id="ee-z">0.000</span> m</div>
+          <div>Yaw: <span id="ee-yaw">0.0</span>°</div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
